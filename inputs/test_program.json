@@ -1,0 +1,89 @@
+{
+  "functional_units": {
+    "ALU": 1,
+    "MULT": 1,
+    "LOAD": 1
+  },
+  "latencies": {
+    "ADD": 2,
+    "SUB": 2,
+    "MUL": 10,
+    "DIV": 20,
+    "LOAD": 2,
+    "STORE": 2
+  },
+  "reservation_stations": {
+    "ALU": 3,
+    "MULT": 2,
+    "LOAD": 2
+  },
+  "registers": {
+    "R1": 10,
+    "R2": 100,
+    "R3": 30,
+    "R4": 4,
+    "R5": 50,
+    "R6": 6,
+    "R7": 7,
+    "R8": 8,
+    "R9": 9,
+    "R10": 10,
+    "R11": 11,
+    "R12": 12
+  },
+  "instructions": [
+    {
+      "id": "I1",
+      "op": "LOAD",
+      "dst": "R1",
+      "src1": "R2",
+      "src2": null,
+      "address": "0(R2)"
+    },
+    {
+      "id": "I2",
+      "op": "MUL",
+      "dst": "R3",
+      "src1": "R1",
+      "src2": "R4"
+    },
+    {
+      "id": "I3",
+      "op": "ADD",
+      "dst": "R5",
+      "src1": "R3",
+      "src2": "R6"
+    },
+    {
+      "id": "I4",
+      "op": "SUB",
+      "dst": "R1",
+      "src1": "R7",
+      "src2": "R8"
+    },
+    {
+      "id": "I5",
+      "op": "ADD",
+      "dst": "R9",
+      "src1": "R1",
+      "src2": "R10"
+    },
+    {
+      "id": "I6",
+      "op": "MUL",
+      "dst": "R3",
+      "src1": "R11",
+      "src2": "R12"
+    },
+    {
+      "id": "I7",
+      "op": "STORE",
+      "dst": null,
+      "src1": "R9",
+      "src2": "R2",
+      "address": "4(R2)"
+    }
+  ]
+}
+
+
