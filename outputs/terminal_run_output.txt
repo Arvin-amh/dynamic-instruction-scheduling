@@ -1,0 +1,36 @@
+
+Scoreboard Final Timing Table
+-----------------------------
+{'Instruction': 'I1: LOAD R1, 0(R2)', 'Issue': 1, 'Read Operands': 2, 'Exec Start': 3, 'Exec End': 4, 'Write Back': 5}
+{'Instruction': 'I2: MUL R3, R1, R4', 'Issue': 2, 'Read Operands': 5, 'Exec Start': 6, 'Exec End': 15, 'Write Back': 16}
+{'Instruction': 'I3: ADD R5, R3, R6', 'Issue': 3, 'Read Operands': 16, 'Exec Start': 17, 'Exec End': 18, 'Write Back': 19}
+{'Instruction': 'I4: SUB R1, R7, R8', 'Issue': 19, 'Read Operands': 20, 'Exec Start': 21, 'Exec End': 22, 'Write Back': 23}
+{'Instruction': 'I5: ADD R9, R1, R10', 'Issue': 23, 'Read Operands': 24, 'Exec Start': 25, 'Exec End': 26, 'Write Back': 27}
+{'Instruction': 'I6: MUL R3, R11, R12', 'Issue': 24, 'Read Operands': 25, 'Exec Start': 26, 'Exec End': 35, 'Write Back': 36}
+{'Instruction': 'I7: STORE R9, 4(R2)', 'Issue': 25, 'Read Operands': 27, 'Exec Start': 28, 'Exec End': 29, 'Write Back': 30}
+
+Scoreboard total cycles: 36
+
+Tomasulo Final Timing Table
+---------------------------
+{'Instruction': 'I1: LOAD R1, 0(R2)', 'Issue': 1, 'Exec Start': 2, 'Exec End': 3, 'Write Result / CDB': 4}
+{'Instruction': 'I2: MUL R3, R1, R4', 'Issue': 2, 'Exec Start': 4, 'Exec End': 13, 'Write Result / CDB': 14}
+{'Instruction': 'I3: ADD R5, R3, R6', 'Issue': 3, 'Exec Start': 14, 'Exec End': 15, 'Write Result / CDB': 16}
+{'Instruction': 'I4: SUB R1, R7, R8', 'Issue': 4, 'Exec Start': 5, 'Exec End': 6, 'Write Result / CDB': 7}
+{'Instruction': 'I5: ADD R9, R1, R10', 'Issue': 5, 'Exec Start': 7, 'Exec End': 8, 'Write Result / CDB': 9}
+{'Instruction': 'I6: MUL R3, R11, R12', 'Issue': 6, 'Exec Start': 13, 'Exec End': 22, 'Write Result / CDB': 23}
+{'Instruction': 'I7: STORE R9, 4(R2)', 'Issue': 7, 'Exec Start': 9, 'Exec End': 10, 'Write Result / CDB': 11}
+
+Tomasulo total cycles: 23
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/generated/interface/models.py", line 30820, in hydrate_crdt_from_proto
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/remote.py", line 749, in __call__
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/client.py", line 150, in call
+artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.

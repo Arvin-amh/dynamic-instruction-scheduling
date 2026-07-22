@@ -1,0 +1,598 @@
+
+================ Cycle 1 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Issued to LOAD_RS1', 'issue': 1, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'LOAD', 'Inst': 'I1', 'Vj': 100, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 2}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 10, 'tag': 'LOAD_RS1'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': None}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 1, 'broadcast': '-'}
+
+================ Cycle 2 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Executing', 'issue': 1, 'exec_start': 2, 'exec_end': None, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Issued to MULT_RS1', 'issue': 2, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': None, 'Vk': 4, 'Qj': 'LOAD_RS1', 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'LOAD', 'Inst': 'I1', 'Vj': 100, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 1}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 10, 'tag': 'LOAD_RS1'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS1'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 2, 'broadcast': '-'}
+
+================ Cycle 3 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Waiting CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Waiting Operands', 'issue': 2, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued to ALU_RS1', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': None, 'Vk': 4, 'Qj': 'LOAD_RS1', 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'LOAD', 'Inst': 'I1', 'Vj': 100, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 0}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 10, 'tag': 'LOAD_RS1'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS1'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 3, 'broadcast': '-'}
+
+================ Cycle 4 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Issued to ALU_RS2', 'issue': 4, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': True, 'Op': 'SUB', 'Inst': 'I4', 'Vj': 7, 'Vk': 8, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 2}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 9}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I1)', 'tag': 'ALU_RS2'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS1'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 4, 'broadcast': 'LOAD_RS1 broadcasts I1'}
+
+================ Cycle 5 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Executing', 'issue': 4, 'exec_start': 5, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Issued to ALU_RS3', 'issue': 5, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': True, 'Op': 'SUB', 'Inst': 'I4', 'Vj': 7, 'Vk': 8, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 1}
+{'RS': 'ALU_RS3', 'Busy': True, 'Op': 'ADD', 'Inst': 'I5', 'Vj': None, 'Vk': 10, 'Qj': 'ALU_RS2', 'Qk': None, 'Dest': 'R9', 'Remaining': 2}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 8}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I1)', 'tag': 'ALU_RS2'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS1'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': 'ALU_RS3'}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 5, 'broadcast': '-'}
+
+================ Cycle 6 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Waiting CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Waiting Operands', 'issue': 5, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Issued to MULT_RS2', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': True, 'Op': 'SUB', 'Inst': 'I4', 'Vj': 7, 'Vk': 8, 'Qj': None, 'Qk': None, 'Dest': 'R1', 'Remaining': 0}
+{'RS': 'ALU_RS3', 'Busy': True, 'Op': 'ADD', 'Inst': 'I5', 'Vj': None, 'Vk': 10, 'Qj': 'ALU_RS2', 'Qk': None, 'Dest': 'R9', 'Remaining': 2}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 7}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I1)', 'tag': 'ALU_RS2'}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': 'ALU_RS3'}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 6, 'broadcast': '-'}
+
+================ Cycle 7 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Executing', 'issue': 5, 'exec_start': 7, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Issued to LOAD_RS1', 'issue': 7, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': True, 'Op': 'ADD', 'Inst': 'I5', 'Vj': 'Result(I4)', 'Vk': 10, 'Qj': None, 'Qk': None, 'Dest': 'R9', 'Remaining': 1}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 6}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'STORE', 'Inst': 'I7', 'Vj': None, 'Vk': 100, 'Qj': 'ALU_RS3', 'Qk': None, 'Dest': None, 'Remaining': 2}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': 'ALU_RS3'}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 7, 'broadcast': 'ALU_RS2 broadcasts I4'}
+
+================ Cycle 8 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Waiting CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Waiting Operands', 'issue': 7, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': True, 'Op': 'ADD', 'Inst': 'I5', 'Vj': 'Result(I4)', 'Vk': 10, 'Qj': None, 'Qk': None, 'Dest': 'R9', 'Remaining': 0}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 5}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'STORE', 'Inst': 'I7', 'Vj': None, 'Vk': 100, 'Qj': 'ALU_RS3', 'Qk': None, 'Dest': None, 'Remaining': 2}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 9, 'tag': 'ALU_RS3'}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 8, 'broadcast': '-'}
+
+================ Cycle 9 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Executing', 'issue': 7, 'exec_start': 9, 'exec_end': None, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 4}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'STORE', 'Inst': 'I7', 'Vj': 'Result(I5)', 'Vk': 100, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': 1}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 9, 'broadcast': 'ALU_RS3 broadcasts I5'}
+
+================ Cycle 10 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Waiting CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': None}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 3}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': True, 'Op': 'STORE', 'Inst': 'I7', 'Vj': 'Result(I5)', 'Vk': 100, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': 0}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 10, 'broadcast': '-'}
+
+================ Cycle 11 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 2}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 11, 'broadcast': 'LOAD_RS1 broadcasts I7'}
+
+================ Cycle 12 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'exec_start': 4, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting FU', 'issue': 6, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 1}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 10}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 12, 'broadcast': '-'}
+
+================ Cycle 13 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Waiting CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting Operands', 'issue': 3, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': None, 'Vk': 6, 'Qj': 'MULT_RS1', 'Qk': None, 'Dest': 'R5', 'Remaining': 2}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': True, 'Op': 'MUL', 'Inst': 'I2', 'Vj': 'Result(I1)', 'Vk': 4, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 0}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 9}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 13, 'broadcast': '-'}
+
+================ Cycle 14 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Executing', 'issue': 3, 'exec_start': 14, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': 'Result(I2)', 'Vk': 6, 'Qj': None, 'Qk': None, 'Dest': 'R5', 'Remaining': 1}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 8}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 14, 'broadcast': 'MULT_RS1 broadcasts I2'}
+
+================ Cycle 15 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Waiting CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': True, 'Op': 'ADD', 'Inst': 'I3', 'Vj': 'Result(I2)', 'Vk': 6, 'Qj': None, 'Qk': None, 'Dest': 'R5', 'Remaining': 0}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 7}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 50, 'tag': 'ALU_RS1'}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 15, 'broadcast': '-'}
+
+================ Cycle 16 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 6}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 16, 'broadcast': 'ALU_RS1 broadcasts I3'}
+
+================ Cycle 17 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 5}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 17, 'broadcast': '-'}
+
+================ Cycle 18 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 4}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 18, 'broadcast': '-'}
+
+================ Cycle 19 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 3}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 19, 'broadcast': '-'}
+
+================ Cycle 20 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 2}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 20, 'broadcast': '-'}
+
+================ Cycle 21 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 6, 'exec_start': 13, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 1}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 21, 'broadcast': '-'}
+
+================ Cycle 22 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Waiting CDB', 'issue': 6, 'exec_start': 13, 'exec_end': 22, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': True, 'Op': 'MUL', 'Inst': 'I6', 'Vj': 11, 'Vk': 12, 'Qj': None, 'Qk': None, 'Dest': 'R3', 'Remaining': 0}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 30, 'tag': 'MULT_RS2'}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 22, 'broadcast': '-'}
+
+================ Cycle 23 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written via CDB', 'issue': 1, 'exec_start': 2, 'exec_end': 3, 'write': 4}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written via CDB', 'issue': 2, 'exec_start': 4, 'exec_end': 13, 'write': 14}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written via CDB', 'issue': 3, 'exec_start': 14, 'exec_end': 15, 'write': 16}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written via CDB', 'issue': 4, 'exec_start': 5, 'exec_end': 6, 'write': 7}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written via CDB', 'issue': 5, 'exec_start': 7, 'exec_end': 8, 'write': 9}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Written via CDB', 'issue': 6, 'exec_start': 13, 'exec_end': 22, 'write': 23}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written via CDB', 'issue': 7, 'exec_start': 9, 'exec_end': 10, 'write': 11}
+
+Reservation Stations:
+{'RS': 'ALU_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'ALU_RS3', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'MULT_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS1', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+{'RS': 'LOAD_RS2', 'Busy': False, 'Op': None, 'Inst': None, 'Vj': None, 'Vk': None, 'Qj': None, 'Qk': None, 'Dest': None, 'Remaining': None}
+
+Register File:
+{'R1': {'value': 'Result(I4)', 'tag': None}, 'R2': {'value': 100, 'tag': None}, 'R3': {'value': 'Result(I6)', 'tag': None}, 'R4': {'value': 4, 'tag': None}, 'R5': {'value': 'Result(I3)', 'tag': None}, 'R6': {'value': 6, 'tag': None}, 'R7': {'value': 7, 'tag': None}, 'R8': {'value': 8, 'tag': None}, 'R9': {'value': 'Result(I5)', 'tag': None}, 'R10': {'value': 10, 'tag': None}, 'R11': {'value': 11, 'tag': None}, 'R12': {'value': 12, 'tag': None}}
+
+CDB Activity:
+{'cycle': 23, 'broadcast': 'MULT_RS2 broadcasts I6'}

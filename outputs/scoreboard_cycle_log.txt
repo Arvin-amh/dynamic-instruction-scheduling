@@ -1,0 +1,683 @@
+================ Cycle 1 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Issued', 'issue': 1, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': True, 'op': 'LOAD', 'inst': 'I1', 'Fi': 'R1', 'Fj': 'R2', 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'LOAD1'}
+
+================ Cycle 2 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Operands Read', 'issue': 1, 'read': 2, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Issued', 'issue': 2, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 0}
+{'name': 'LOAD1', 'busy': True, 'op': 'LOAD', 'inst': 'I1', 'Fi': 'R1', 'Fj': 'R2', 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'LOAD1', 'R3': 'MULT1'}
+
+================ Cycle 3 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Executing', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': None, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Issued', 'issue': 2, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 0}
+{'name': 'LOAD1', 'busy': True, 'op': 'LOAD', 'inst': 'I1', 'Fi': 'R1', 'Fj': 'R2', 'Fk': None, 'remaining': 1}
+
+Register Result Status:
+{'R1': 'LOAD1', 'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 4 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Execution Complete', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': None}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Issued', 'issue': 2, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 0}
+{'name': 'LOAD1', 'busy': True, 'op': 'LOAD', 'inst': 'I1', 'Fi': 'R1', 'Fj': 'R2', 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'LOAD1', 'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 5 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Operands Read', 'issue': 2, 'read': 5, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 6 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 9}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 7 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 8}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 8 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 7}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 9 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 6}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 10 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 5}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 11 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 4}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 12 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 3}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 13 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 2}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 14 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Executing', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': None, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 1}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 15 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Execution Complete', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': None}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Issued', 'issue': 3, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I2', 'Fi': 'R3', 'Fj': 'R1', 'Fk': 'R4', 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1', 'R5': 'ALU1'}
+
+================ Cycle 16 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Operands Read', 'issue': 3, 'read': 16, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R5': 'ALU1'}
+
+================ Cycle 17 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Executing', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': None, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 1}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R5': 'ALU1'}
+
+================ Cycle 18 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Execution Complete', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': None}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I3', 'Fi': 'R5', 'Fj': 'R3', 'Fk': 'R6', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R5': 'ALU1'}
+
+================ Cycle 19 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Issued', 'issue': 19, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'SUB', 'inst': 'I4', 'Fi': 'R1', 'Fj': 'R7', 'Fk': 'R8', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'ALU1'}
+
+================ Cycle 20 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Operands Read', 'issue': 19, 'read': 20, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'SUB', 'inst': 'I4', 'Fi': 'R1', 'Fj': 'R7', 'Fk': 'R8', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'ALU1'}
+
+================ Cycle 21 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Executing', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': None, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'SUB', 'inst': 'I4', 'Fi': 'R1', 'Fj': 'R7', 'Fk': 'R8', 'remaining': 1}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'ALU1'}
+
+================ Cycle 22 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Execution Complete', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': None}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'SUB', 'inst': 'I4', 'Fi': 'R1', 'Fj': 'R7', 'Fk': 'R8', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R1': 'ALU1'}
+
+================ Cycle 23 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Issued', 'issue': 23, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I5', 'Fi': 'R9', 'Fj': 'R1', 'Fk': 'R10', 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R9': 'ALU1'}
+
+================ Cycle 24 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Operands Read', 'issue': 23, 'read': 24, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Issued', 'issue': 24, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Not Issued', 'issue': None, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I5', 'Fi': 'R9', 'Fj': 'R1', 'Fk': 'R10', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R9': 'ALU1', 'R3': 'MULT1'}
+
+================ Cycle 25 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Executing', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': None, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Operands Read', 'issue': 24, 'read': 25, 'exec_start': None, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Issued', 'issue': 25, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I5', 'Fi': 'R9', 'Fj': 'R1', 'Fk': 'R10', 'remaining': 1}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 0}
+{'name': 'LOAD1', 'busy': True, 'op': 'STORE', 'inst': 'I7', 'Fi': None, 'Fj': 'R9', 'Fk': 'R2', 'remaining': 0}
+
+Register Result Status:
+{'R9': 'ALU1', 'R3': 'MULT1'}
+
+================ Cycle 26 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Execution Complete', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': None}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Issued', 'issue': 25, 'read': None, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': True, 'op': 'ADD', 'inst': 'I5', 'Fi': 'R9', 'Fj': 'R1', 'Fk': 'R10', 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 9}
+{'name': 'LOAD1', 'busy': True, 'op': 'STORE', 'inst': 'I7', 'Fi': None, 'Fj': 'R9', 'Fk': 'R2', 'remaining': 0}
+
+Register Result Status:
+{'R9': 'ALU1', 'R3': 'MULT1'}
+
+================ Cycle 27 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Operands Read', 'issue': 25, 'read': 27, 'exec_start': None, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 8}
+{'name': 'LOAD1', 'busy': True, 'op': 'STORE', 'inst': 'I7', 'Fi': None, 'Fj': 'R9', 'Fk': 'R2', 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 28 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Executing', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': None, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 7}
+{'name': 'LOAD1', 'busy': True, 'op': 'STORE', 'inst': 'I7', 'Fi': None, 'Fj': 'R9', 'Fk': 'R2', 'remaining': 1}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 29 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Execution Complete', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': None}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 6}
+{'name': 'LOAD1', 'busy': True, 'op': 'STORE', 'inst': 'I7', 'Fi': None, 'Fj': 'R9', 'Fk': 'R2', 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 30 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 5}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 31 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 4}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 32 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 3}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 33 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 2}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 34 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Executing', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': None, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 1}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 35 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Execution Complete', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': 35, 'write': None}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': True, 'op': 'MUL', 'inst': 'I6', 'Fi': 'R3', 'Fj': 'R11', 'Fk': 'R12', 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{'R3': 'MULT1'}
+
+================ Cycle 36 ================
+
+Instruction Status:
+{'inst': 'I1: LOAD R1, 0(R2)', 'status': 'Written', 'issue': 1, 'read': 2, 'exec_start': 3, 'exec_end': 4, 'write': 5}
+{'inst': 'I2: MUL R3, R1, R4', 'status': 'Written', 'issue': 2, 'read': 5, 'exec_start': 6, 'exec_end': 15, 'write': 16}
+{'inst': 'I3: ADD R5, R3, R6', 'status': 'Written', 'issue': 3, 'read': 16, 'exec_start': 17, 'exec_end': 18, 'write': 19}
+{'inst': 'I4: SUB R1, R7, R8', 'status': 'Written', 'issue': 19, 'read': 20, 'exec_start': 21, 'exec_end': 22, 'write': 23}
+{'inst': 'I5: ADD R9, R1, R10', 'status': 'Written', 'issue': 23, 'read': 24, 'exec_start': 25, 'exec_end': 26, 'write': 27}
+{'inst': 'I6: MUL R3, R11, R12', 'status': 'Written', 'issue': 24, 'read': 25, 'exec_start': 26, 'exec_end': 35, 'write': 36}
+{'inst': 'I7: STORE R9, 4(R2)', 'status': 'Written', 'issue': 25, 'read': 27, 'exec_start': 28, 'exec_end': 29, 'write': 30}
+
+Functional Unit Status:
+{'name': 'ALU1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'MULT1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+{'name': 'LOAD1', 'busy': False, 'op': None, 'inst': None, 'Fi': None, 'Fj': None, 'Fk': None, 'remaining': 0}
+
+Register Result Status:
+{}

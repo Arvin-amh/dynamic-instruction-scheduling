@@ -1,0 +1,9 @@
+Instruction,Issue,Exec Start,Exec End,Write Result / CDB
+"I1: LOAD R1, 0(R2)",1,2,3,4
+"I2: MUL R3, R1, R4",2,4,13,14
+"I3: ADD R5, R3, R6",3,14,15,16
+"I4: SUB R1, R7, R8",4,5,6,7
+"I5: ADD R9, R1, R10",5,7,8,9
+"I6: MUL R3, R11, R12",6,13,22,23
+"I7: STORE R9, 4(R2)",7,9,10,11
+

@@ -1,0 +1,10 @@
+Instruction,Issue,Read Operands,Exec Start,Exec End,Write Back
+"I1: LOAD R1, 0(R2)",1,2,3,4,5
+"I2: MUL R3, R1, R4",2,5,6,15,16
+"I3: ADD R5, R3, R6",3,16,17,18,19
+"I4: SUB R1, R7, R8",19,20,21,22,23
+"I5: ADD R9, R1, R10",23,24,25,26,27
+"I6: MUL R3, R11, R12",24,25,26,35,36
+"I7: STORE R9, 4(R2)",25,27,28,29,30
+
+
